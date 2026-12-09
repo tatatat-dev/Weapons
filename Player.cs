@@ -11,6 +11,13 @@ namespace WeaponSystem
         private static Vector2 velocity = new Vector2(0, 0);
         private static float angleImFacingAtDeg = 0;
         private static int speed = 500;
+        private static List<Weapon> weapons = new List<Weapon>()
+        {
+            new Gun(),
+            new Shotgun(),
+            new Minigun()
+        };
+        private static int currentWeapon = 0;
         public static void Move()
         {
             if (velocity.Length() == 0) return;
@@ -39,6 +46,15 @@ namespace WeaponSystem
             float dx = cursorPos.X - position.X;
             float dy = cursorPos.Y - position.Y;
             angleImFacingAtDeg = MathF.Atan2(dy, dx) * 180/MathF.PI;
+        }
+        public static void ChangeWeapon()
+        {
+            if (currentWeapon == weapons.Count - 1) currentWeapon = 0;
+            else currentWeapon += 1;
+        }
+        public static void Fire()
+        {
+            weapons[currentWeapon].Shoot();
         }
     }
 }

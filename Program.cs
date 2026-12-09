@@ -17,6 +17,8 @@ while (!WindowShouldClose())
 {
     Vector2 cursorPos = new Vector2(GetMouseX(), GetMouseY());
     Player.Update(cursorPos);
+    if (IsMouseButtonPressed(MouseButton.Right)) Player.ChangeWeapon();
+    if (IsMouseButtonPressed(MouseButton.Left)) Player.Fire();
     MovePlayer();
 
 
