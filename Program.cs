@@ -15,11 +15,11 @@ SetTargetFPS(60);
 
 while (!WindowShouldClose())
 {
+    Projectiles.Update();
+
     Vector2 cursorPos = new Vector2(GetMouseX(), GetMouseY());
     Player.Update(cursorPos);
-    if (IsMouseButtonPressed(MouseButton.Right)) Player.ChangeWeapon();
-    if (IsMouseButtonPressed(MouseButton.Left)) Player.Fire();
-    MovePlayer();
+    PlayerControls();
 
 
     BeginDrawing();
@@ -40,3 +40,15 @@ void MovePlayer()
     if (IsKeyDown(KeyboardKey.D)) Player.UpdateVelocity(1, 0);
     Player.Move();
 }  
+
+void PlayerControls() 
+{
+    MovePlayer();
+    WeaponControls();
+}
+
+void WeaponControls()
+{
+    if (IsMouseButtonPressed(MouseButton.Right)) Player.ChangeWeapon();
+    if (IsMouseButtonDown(MouseButton.Left)) Player.Fire();
+}

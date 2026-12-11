@@ -29,6 +29,12 @@ namespace WeaponSystem
         {
             AngleFacingAt(cursorPos);
             velocity = new Vector2(0, 0);
+
+            for(int i = 0; i < weapons.Count; i++)
+            {
+                weapons[i].Update(position,angleImFacingAtDeg);
+            }
+            weapons[currentWeapon].DrawMe(position, angleImFacingAtDeg);
         }
 
         public static void DrawMe()
@@ -54,7 +60,7 @@ namespace WeaponSystem
         }
         public static void Fire()
         {
-            weapons[currentWeapon].Shoot();
+            weapons[currentWeapon].Shoot(position,angleImFacingAtDeg);
         }
     }
 }
