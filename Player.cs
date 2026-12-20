@@ -34,12 +34,13 @@ namespace WeaponSystem
             {
                 weapons[i].Update(position,angleImFacingAtDeg);
             }
-            weapons[currentWeapon].DrawMe(position, angleImFacingAtDeg);
+
         }
 
         public static void DrawMe()
         {
             DrawPoly(position,5, 30,angleImFacingAtDeg, Color.Black);
+            weapons[currentWeapon].DrawMe(position, angleImFacingAtDeg);
         }
         public static void UpdateVelocity(int horiz, int verti)
         {
